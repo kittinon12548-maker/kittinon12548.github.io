@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="End-to-End Supply Chain & Manufacturing Analytics ด้วย SQL (DuckDB), Python (SciPy) และ Power BI (DAX) บนชุดข้อมูลจำลอง Meridian Supply Chain Dataset (MIT License)">
+    <title>End-to-End Supply Chain & Manufacturing Analytics | Kittinon Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                        navy: {
+                            800: '#0f172a',
+                            900: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+        body {
+            font-family: 'Prompt', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1 {
+            font-size: clamp(1.875rem, 3.6vw, 2.875rem);
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+            line-height: 1.3;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        h3 {
+            font-size: 1.2rem;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+        ::selection {
+            background-color: #ccfbf1;
+            color: #0f172a;
+        }
+        :focus-visible {
+            outline: 2px solid #0d9488;
+            outline-offset: 2px;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+            border: 2px solid #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .surface-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+        }
+        @media (min-width: 768px) {
+            .surface-card {
+                padding: 2rem;
+            }
+        }
+        .hero-surface {
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 18% 22%, #113c3d 0%, #0f172a 45%),
+                              radial-gradient(circle at 82% 78%, #13284c 0%, #0f172a 45%);
+            color: #f8fafc;
+            padding: 4rem 1.5rem;
+        }
+        .hero-surface h1 {
+            color: #ffffff;
+        }
+        .hero-surface p {
+            color: #cbd5e1;
+        }
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.8125rem;
+        }
+        .dark-showcase {
+            background-color: #0f172a;
+            color: #f8fafc;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 18px 36px -16px rgba(2, 6, 23, 0.45);
+        }
+        .dark-showcase h2 {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white" style="background-color:#0f172a;color:#f8fafc;" aria-label="เมนูหลัก">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../../" class="flex items-center gap-2 text-slate-200 hover:text-teal-400 transition" style="color:#e2e8f0;">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                <span class="text-sm font-medium">กลับสู่หน้า Portfolio</span>
+            </a>
+            <div class="flex items-center gap-5 text-sm font-medium">
+                <a href="#overview" class="text-slate-200 hover:text-teal-400 transition hidden md:inline" style="color:#e2e8f0;">ภาพรวม & KPIs</a>
+                <a href="#schema" class="text-slate-200 hover:text-teal-400 transition hidden md:inline" style="color:#e2e8f0;">Star Schema</a>
+                <a href="#dashboard" class="text-slate-200 hover:text-teal-400 transition hidden sm:inline" style="color:#e2e8f0;">Power BI (4 หน้า)</a>
+                <a href="#findings" class="text-slate-200 hover:text-teal-400 transition hidden sm:inline" style="color:#e2e8f0;">ผลทดสอบสถิติ</a>
+                <a href="#resources" class="text-slate-200 hover:text-teal-400 transition hidden lg:inline" style="color:#e2e8f0;">ไฟล์โปรเจกต์</a>
+                <a href="./supply_chain_analytics.pbix" class="bg-teal-700 hover:bg-teal-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" style="background-color:#0f766e;color:#ffffff;padding:0.4rem 0.85rem;">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> ดาวน์โหลด .pbix
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero-surface border-b border-slate-800 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <h1 class="mb-4">
+                การวิเคราะห์ห่วงโซ่อุปทานและกระบวนการผลิต<br class="hidden sm:inline">แบบ End-to-End (Supply Chain Analytics)
+            </h1>
+            <p class="text-base sm:text-lg mb-7 max-w-3xl mx-auto font-light leading-relaxed">
+                ออกแบบ Star Schema ด้วย SQL (DuckDB) จากข้อมูล 11 ตาราง (~45,000 แถว) ทดสอบสมมติฐานทางสถิติด้วย Python (SciPy) และพัฒนา Power BI Dashboard 4 หน้าพร้อม What-If Simulator
+            </p>
+
+            <!-- Tech Meta -->
+            <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 mb-8">
+                <span class="hero-chip">
+                    <i class="fa-solid fa-database text-teal-400" aria-hidden="true"></i> SQL (DuckDB) • Star Schema
+                </span>
+                <span class="hero-chip">
+                    <i class="fa-brands fa-python text-amber-300" aria-hidden="true"></i> Python • Pandas • SciPy
+                </span>
+                <span class="hero-chip">
+                    <i class="fa-solid fa-chart-column text-teal-400" aria-hidden="true"></i> Power BI (DAX & What-If)
+                </span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#dashboard" class="bg-teal-700 hover:bg-teal-600 text-white font-medium px-5 py-2.5 rounded-lg text-sm flex items-center gap-2 shadow-lg transition" style="background-color:#0f766e;color:#ffffff;padding:0.625rem 1.25rem;">
+                    <i class="fa-solid fa-desktop" aria-hidden="true"></i> ดู Dashboard ทั้ง 4 หน้า
+                </a>
+                <a href="./supply_chain_analytics.pbix" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold px-5 py-2.5 rounded-lg text-sm flex items-center gap-2 transition" style="background-color:#fbbf24;color:#0f172a;padding:0.625rem 1.25rem;">
+                    <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> ดาวน์โหลดไฟล์ Power BI (.pbix)
+                </a>
+                <a href="./notebooks/02_eda_insights.ipynb" class="bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium px-5 py-2.5 rounded-lg text-sm flex items-center gap-2 transition" style="background-color:#1e293b;color:#f1f5f9;padding:0.625rem 1.25rem;">
+                    <i class="fa-brands fa-python text-amber-300" aria-hidden="true"></i> ดู Notebook สถิติ (.ipynb)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Prominent Simulated Data Disclaimer Banner -->
+    <div class="bg-amber-50 border-b border-amber-200 px-4 sm:px-6 lg:px-8 py-4" style="background-color:#fffbeb;color:#451a03;padding:1rem 1.5rem;" role="note" aria-label="คำชี้แจงเกี่ยวกับชุดข้อมูลจำลอง">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-3 text-amber-950 text-xs sm:text-sm">
+            <span class="inline-flex items-center gap-1.5 font-semibold bg-amber-200 text-amber-950 px-3 py-1 rounded-md shrink-0" style="background-color:#fde68a;color:#451a03;padding:0.25rem 0.75rem;">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> ข้อมูลจำลอง (Simulated Dataset)
+            </span>
+            <p class="leading-relaxed">
+                ข้อมูลและตัวเลขผลลัพธ์ทั้งหมดในโปรเจกต์นี้มาจากชุดข้อมูลจำลอง <strong>Meridian Supply Chain Dataset</strong> (เผยแพร่ภายใต้สัญญาอนุญาต <strong>MIT License</strong> โดย Nadhir Mazari Boufares บน Kaggle) จัดทำขึ้นเพื่อสาธิตกระบวนการทำ ETL, Data Modeling และการวิเคราะห์เชิงสถิติแบบ End-to-End <strong>ไม่ใช่ข้อมูลจากโรงงานหรือบริษัทจริง</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- Scope & Key Metrics Strip -->
+        <section aria-label="สรุปขอบเขตข้อมูลและตัวเลขสำคัญ" class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+            <div class="surface-card">
+                <div class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">11 → 10 ตาราง</div>
+                <div class="text-xs text-slate-600">แปลงข้อมูลดิบ (~45,000 แถว) สู่ Star Schema (4 Fact + 6 Dim)</div>
+            </div>
+            <div class="surface-card">
+                <div class="text-2xl sm:text-3xl font-bold text-teal-700 mb-1">4.20% → 7.16%</div>
+                <div class="text-xs text-slate-600">อัตราสต็อกขาดพุ่งขึ้นใน Q4 อย่างมีนัยสำคัญ (p &lt; 0.0001)</div>
+            </div>
+            <div class="surface-card">
+                <div class="text-2xl sm:text-3xl font-bold text-rose-700 mb-1">-72.92%</div>
+                <div class="text-xs text-slate-600">Net Margin หมวด Fasteners หลังหักค่าขนส่ง (ในข้อมูลจำลอง)</div>
+            </div>
+            <div class="surface-card">
+                <div class="text-2xl sm:text-3xl font-bold text-blue-700 mb-1">~$7.26M</div>
+                <div class="text-xs text-slate-600">ค่าขนส่งที่คาดว่าจะลดได้เมื่อจำลองย้าย Air → Rail 50%</div>
+            </div>
+        </section>
+
+        <!-- Overview, Business Questions & KPI Dictionary -->
+        <section id="overview" class="surface-card space-y-6">
+            <div>
+                <h2 class="text-slate-900 mb-3 flex items-center gap-2.5">
+                    <i class="fa-solid fa-compass text-teal-600" aria-hidden="true"></i> โจทย์ธุรกิจและนิยามตัวชี้วัดหลัก (Business Questions & KPI Rules)
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-4xl">
+                    โปรเจกต์นี้จำลองการทำงานของนักวิเคราะห์ข้อมูลตั้งแต่การตกลงนิยามสูตรคำนวณกลาง (ใช้ <strong>Weighted Ratio: <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">SUM(ตัวเศษ) / SUM(ตัวส่วน)</code></strong> ทุกจุดเพื่อให้ SQL, Python และ Power BI ได้ผลลัพธ์ตรงกันทั้งหมด) ไปจนถึงการตอบคำถามธุรกิจ 5 ด้านหลักตลอดห่วงโซ่อุปทานช่วงปี 2024–2025
+                </p>
+            </div>
+
+            <div class="overflow-x-auto border-t border-slate-200 pt-2">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+                    <thead>
+                        <tr class="text-slate-700 border-b border-slate-200">
+                            <th class="py-3 px-3 font-semibold w-16">รหัส</th>
+                            <th class="py-3 px-3 font-semibold w-40">ด้านที่วิเคราะห์</th>
+                            <th class="py-3 px-3 font-semibold">คำถามธุรกิจหลัก</th>
+                            <th class="py-3 px-3 font-semibold">KPIs และเกณฑ์การคำนวณ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr>
+                            <td class="py-3.5 px-3 font-mono font-semibold text-teal-700">Q1</td>
+                            <td class="py-3.5 px-3 font-semibold text-slate-800">Procurement</td>
+                            <td class="py-3.5 px-3 text-slate-600">เกรดซัพพลายเออร์ (<code class="font-mono text-xs">Tier</code>) กับคะแนน <code class="font-mono text-xs">Quality Rating</code> สะท้อนผลงานส่งมอบจริงหรือไม่?</td>
+                            <td class="py-3.5 px-3 text-slate-600">On-Time Rate, OTIF, Reject Rate (ตัด Cancelled PO 193 ใบแยกวัด Cancellation Rate)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-mono font-semibold text-teal-700">Q2</td>
+                            <td class="py-3.5 px-3 font-semibold text-slate-800">Inventory</td>
+                            <td class="py-3.5 px-3 text-slate-600">ช่วงไตรมาส 4 สต็อกขาดหนักขึ้นจริงหรือไม่ และสินค้ากลุ่ม ABC ใดกระทบหนักสุด?</td>
+                            <td class="py-3.5 px-3 text-slate-600">Below ROP Rate (<code class="font-mono text-xs">on_hand &lt; ROP</code>), Stockout Rate (<code class="font-mono text-xs">on_hand = 0</code>)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-mono font-semibold text-teal-700">Q3</td>
+                            <td class="py-3.5 px-3 font-semibold text-slate-800">Production</td>
+                            <td class="py-3.5 px-3 text-slate-600">กะการทำงาน (กลางวัน/กลางคืน) และระดับ Automation ส่งผลต่อของเสียหรือ Downtime หรือไม่?</td>
+                            <td class="py-3.5 px-3 text-slate-600">Defect Rate, Avg Downtime, Units / Labor Hour (เชื่อม <code class="font-mono text-xs">plant_id → warehouse_id</code>)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-mono font-semibold text-teal-700">Q4</td>
+                            <td class="py-3.5 px-3 font-semibold text-slate-800">Profitability</td>
+                            <td class="py-3.5 px-3 text-slate-600">เมื่อหักค่าขนส่งขาออก (<code class="font-mono text-xs">Freight Cost</code>) ออกจากกำไรขั้นต้น มีหมวดใดขาดทุนสุทธิหรือไม่?</td>
+                            <td class="py-3.5 px-3 text-slate-600">COGS (<code class="font-mono text-xs">qty × standard_cost</code>), Gross Margin %, Net Margin % (After Freight)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-mono font-semibold text-teal-700">Q5</td>
+                            <td class="py-3.5 px-3 font-semibold text-slate-800">Logistics & ESG</td>
+                            <td class="py-3.5 px-3 text-slate-600">การขนส่ง Air, Road, Rail, Sea คุ้มค่าเพียงใด และหากย้ายโหมดขนส่งจะลดต้นทุนกับ CO₂ ได้เท่าไร?</td>
+                            <td class="py-3.5 px-3 text-slate-600">Actual Cost/kg, Transit Days, CO₂ Proxy (อ้างอิงระยะทางคงที่ 1,000 กม./เที่ยว)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Data Modeling & Star Schema Pipeline -->
+        <section id="schema" class="space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-slate-900 mb-2 flex items-center gap-2.5">
+                    <i class="fa-solid fa-diagram-project text-teal-600" aria-hidden="true"></i> การจัดโครงสร้างข้อมูล Star Schema & ETL Pipeline
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    ใช้ DuckDB SQL แปลงตารางเชิงสัมพันธ์ 11 ตาราง (ยุบรวม Header + Line ของใบสั่งซื้อและการจัดส่ง) ให้เป็น <strong>6 Dimension Tables</strong> และ <strong>4 Fact Tables</strong> เชื่อมความสัมพันธ์แบบ One-to-Many (<code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">1:*</code>) ครบ 14 เส้น พร้อมเก็บ <code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">po_id</code> และ <code class="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">shipment_id</code> ไว้เป็น Degenerate Dimension เพื่อไม่ให้นับซ้ำระดับบรรทัดสินค้า
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-6 items-center">
+                <figure class="lg:col-span-3 surface-card text-center">
+                    <img src="./assets/star_schema_model.png" alt="แผนภาพความสัมพันธ์ Star Schema 10 ตารางใน Power BI" class="mx-auto rounded-lg w-full object-contain max-h-96">
+                    <figcaption class="text-xs text-slate-500 mt-3">แผนภาพ Model View ของ Star Schema ทั้ง 10 ตาราง (ความสัมพันธ์ 14 เส้น)</figcaption>
+                </figure>
+
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="surface-card">
+                        <h3 class="text-slate-900 mb-1">1. ETL & Data Cleansing (DuckDB SQL)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">สร้างตารางปฏิทินกลาง <code class="font-mono">dim_date</code> ครอบคลุมปี 2024–2025 แยกสถานะใบสั่งซื้อยกเลิก และตรวจสอบ Referential Integrity ก่อนส่งออกเป็น CSV 10 ไฟล์</p>
+                    </div>
+                    <div class="surface-card">
+                        <h3 class="text-slate-900 mb-1">2. Statistical Testing (Python & SciPy)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">ทดสอบสมมติฐานด้วย Spearman Correlation, Chi-Square Test และ Welch’s T-Test เพื่อแยกความแตกต่างทางสถิติออกจากความบังเอิญของข้อมูล</p>
+                    </div>
+                    <div class="surface-card">
+                        <h3 class="text-slate-900 mb-1">3. DAX & What-If Parameter (Power BI)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">รวมสูตรคำนวณทั้งหมดไว้ในตาราง <code class="font-mono">_Measures</code> พร้อมสร้างสไลเดอร์จำลองการย้ายสัดส่วนการขนส่งจากทางอากาศไปทางรางแบบโต้ตอบ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Power BI Dashboard 4 Pages Showcase -->
+        <section id="dashboard" class="dark-showcase space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="max-w-3xl">
+                    <h2 class="mb-2">Power BI Dashboard ทั้ง 4 หน้า พร้อม What-If Simulator</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed" style="color:#cbd5e1;">
+                        ออกแบบแยกตามบทบาทผู้ใช้งาน ตั้งแต่ภาพรวมผู้บริหาร การจัดซื้อและคลังสินค้า ต้นทุนการผลิตและกำไรรายหมวด ไปจนถึงการจำลองลดต้นทุนขนส่งและคาร์บอน (คลิกสลับดูแต่ละหน้าหรือดูครบทั้ง 4 หน้าด้านล่าง)
+                    </p>
+                </div>
+                <a href="./supply_chain_analytics.pbix" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold px-4 py-2.5 rounded-lg text-xs flex items-center gap-2 shrink-0 self-start md:self-auto transition" style="background-color:#fbbf24;color:#0f172a;padding:0.6rem 1rem;">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> เปิดใน Power BI (.pbix)
+                </a>
+            </div>
+
+            <!-- Interactive Tab Buttons -->
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="เลือกหน้าแดชบอร์ด Power BI">
+                <button type="button" role="tab" aria-selected="true" data-tab="0" class="dash-tab bg-teal-400 text-slate-950 font-semibold px-3.5 py-2 rounded-lg text-xs transition" style="background-color:#2dd4bf;color:#0f172a;padding:0.5rem 0.9rem;">
+                    1. Executive Overview
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="1" class="dash-tab bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium px-3.5 py-2 rounded-lg text-xs transition" style="background-color:#1e293b;color:#f1f5f9;padding:0.5rem 0.9rem;">
+                    2. Procurement & Inventory
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="2" class="dash-tab bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium px-3.5 py-2 rounded-lg text-xs transition" style="background-color:#1e293b;color:#f1f5f9;padding:0.5rem 0.9rem;">
+                    3. Production & Profitability
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="3" class="dash-tab bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium px-3.5 py-2 rounded-lg text-xs transition" style="background-color:#1e293b;color:#f1f5f9;padding:0.5rem 0.9rem;">
+                    4. Logistics & ESG Simulator
+                </button>
+            </div>
+
+            <!-- Active Featured Preview -->
+            <figure class="space-y-3">
+                <img id="active-dash-img" src="./assets/dashboard_01_executive.png" alt="Power BI หน้า 1: Executive Overview" class="w-full rounded-xl object-contain">
+                <figcaption class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+                    <span id="active-dash-caption" class="text-xs sm:text-sm text-slate-200 font-medium" style="color:#e2e8f0;">
+                        หน้า 1 — Executive Overview: รายได้รวม $327.23M กำไรสุทธิหลังหักค่าขนส่ง $116.87M (Net Margin 35.72%) และอัตรา OTIF รวม 41.12%
+                    </span>
+                    <span class="text-xs text-slate-400 shrink-0" style="color:#94a3b8;">ข้อมูลจำลอง Meridian Supply Chain Dataset</span>
+                </figcaption>
+            </figure>
+
+            <!-- 4-Page Thumbnail Strip -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
+                <button type="button" data-thumb="0" class="dash-thumb text-left p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 ring-2 ring-teal-400 transition group" style="background-color:#1e293b;color:#f8fafc;padding:0.65rem;">
+                    <img src="./assets/dashboard_01_executive.png" alt="ภาพย่อหน้า 1 Executive Overview" class="w-full h-28 object-cover object-top rounded-lg mb-2">
+                    <div class="text-xs font-semibold text-white group-hover:text-teal-300">1. Executive Overview</div>
+                    <div class="text-[11px] text-slate-300" style="color:#cbd5e1;">KPI ภาพรวมผู้บริหาร</div>
+                </button>
+                <button type="button" data-thumb="1" class="dash-thumb text-left p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition group" style="background-color:#1e293b;color:#f8fafc;padding:0.65rem;">
+                    <img src="./assets/dashboard_02_procurement_inventory.png" alt="ภาพย่อหน้า 2 Procurement & Inventory" class="w-full h-28 object-cover object-top rounded-lg mb-2">
+                    <div class="text-xs font-semibold text-white group-hover:text-teal-300">2. Procurement & Inventory</div>
+                    <div class="text-[11px] text-slate-300" style="color:#cbd5e1;">ประเมินซัพพลายเออร์ & สต็อก Q4</div>
+                </button>
+                <button type="button" data-thumb="2" class="dash-thumb text-left p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition group" style="background-color:#1e293b;color:#f8fafc;padding:0.65rem;">
+                    <img src="./assets/dashboard_03_production_profitability.png" alt="ภาพย่อหน้า 3 Production & Profitability" class="w-full h-28 object-cover object-top rounded-lg mb-2">
+                    <div class="text-xs font-semibold text-white group-hover:text-teal-300">3. Production & Profitability</div>
+                    <div class="text-[11px] text-slate-300" style="color:#cbd5e1;">ของเสียโรงงาน & กำไรสุทธิรายหมวด</div>
+                </button>
+                <button type="button" data-thumb="3" class="dash-thumb text-left p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition group" style="background-color:#1e293b;color:#f8fafc;padding:0.65rem;">
+                    <img src="./assets/dashboard_04_logistics_esg.png" alt="ภาพย่อหน้า 4 Logistics & ESG Simulator" class="w-full h-28 object-cover object-top rounded-lg mb-2">
+                    <div class="text-xs font-semibold text-white group-hover:text-teal-300">4. Logistics & ESG Simulator</div>
+                    <div class="text-[11px] text-slate-300" style="color:#cbd5e1;">สไลเดอร์จำลองย้าย Air → Rail</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- EDA & Statistical Hypothesis Testing Results (4 Charts + Q3 Note) -->
+        <section id="findings" class="space-y-8 tabular-nums">
+            <div class="max-w-3xl">
+                <h2 class="text-slate-900 mb-2 flex items-center gap-2.5">
+                    <i class="fa-solid fa-flask text-teal-600" aria-hidden="true"></i> ผลการวิเคราะห์เชิงสำรวจและทดสอบสมมติฐานทางสถิติ (EDA & Hypothesis Testing)
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    สรุปข้อค้นพบจากชุดข้อมูลจำลองด้วย Python (SciPy & Matplotlib) ทั้ง 5 โจทย์ธุรกิจ พร้อมค่าทางสถิติที่ใช้ยืนยันผล
+                </p>
+            </div>
+
+            <!-- Finding 1 (Q1) -->
+            <article class="surface-card grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-slate-900 mb-3">Q1: คะแนน Quality Rating ไม่สอดคล้องกับผลงานส่งมอบจริง (OTIF รวม 41.12%)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        จากการทดสอบทางสถิติพบว่า <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">quality_rating</code> ไม่มีความสัมพันธ์อย่างมีนัยสำคัญกับอัตราของเสีย (<strong>p = 0.251</strong>) หรือการส่งตรงเวลา (<strong>p = 0.709</strong>) และในผลคำนวณจาก Dashboard (ใบสั่งซื้อ 3,000 ใบ, OTIF รวม <strong>41.12%</strong>, Reject รวม <strong>2.42%</strong>, Cancellation รวม <strong>6.43%</strong>) พบว่าซัพพลายเออร์ <strong>Tier B ทำ OTIF ได้ดีกว่า Tier A</strong> (<strong>43.97%</strong> เทียบกับ <strong>42.17%</strong> และ On-Time 45.12% เทียบกับ 42.60%) ส่วน <strong>Tier C ต่ำที่สุดที่ 29.91%</strong> พร้อมอัตราการยกเลิก PO สูงสุดที่ <strong>7.61%</strong>
+                    </p>
+                    <p class="text-xs text-teal-800 pt-3 mt-4 border-t border-slate-200 leading-relaxed">
+                        <strong>แนวทางปรับปรุง:</strong> เปลี่ยนเกณฑ์ประเมินซัพพลายเออร์จากคะแนน Rating เดิม มาใช้ OTIF % และ Cancellation Rate % จากข้อมูลรับของจริงแทน
+                    </p>
+                </div>
+                <figure class="text-center">
+                    <img src="./assets/01_supplier_rating_vs_reject.png" alt="กราฟ Q1 เปรียบเทียบคะแนนซัพพลายเออร์กับอัตราของเสียและ OTIF" class="rounded-xl w-full object-contain max-h-72 mx-auto">
+                    <figcaption class="text-xs text-slate-500 mt-2">กราฟที่ 1: ความสัมพันธ์ระหว่าง Supplier Quality Rating กับ Reject Rate และ OTIF ตาม Tier</figcaption>
+                </figure>
+            </article>
+
+            <!-- Finding 2 (Q2) -->
+            <article class="surface-card grid md:grid-cols-2 gap-8 items-center">
+                <figure class="order-2 md:order-1 text-center">
+                    <img src="./assets/02_inventory_q4_stockout.png" alt="กราฟ Q2 แนวโน้มความเสี่ยงสต็อกขาดในไตรมาส 4" class="rounded-xl w-full object-contain max-h-72 mx-auto">
+                    <figcaption class="text-xs text-slate-500 mt-2">กราฟที่ 2: อัตราสต็อกขาดช่วงไตรมาส 4 แยกตามกลุ่มสินค้า ABC และแนวโน้ม Below ROP</figcaption>
+                </figure>
+                <div class="order-1 md:order-2">
+                    <h3 class="text-slate-900 mb-3">Q2: ไตรมาส 4 สต็อกขาดพุ่งขึ้นชัดเจนในสินค้ากลุ่ม B และ C</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ผลการทดสอบยืนยันว่าในช่วง Q4 อัตราสต็อกขาดเพิ่มขึ้นอย่างมีนัยสำคัญ (<strong>p &lt; 0.0001</strong>) จาก <strong>4.20% เป็น 7.16%</strong> (ภาพรวมทั้งปี Stockout อยู่ที่ 4.93%) โดยสินค้ากลุ่ม A ยังควบคุมได้ดี (2.85% เป็น 3.21%) แต่พุ่งหนักใน <strong>กลุ่ม B (4.96% เป็น 9.40%)</strong> และ <strong>กลุ่ม C (4.70% เป็น 8.60%)</strong> อีกทั้งสัดส่วนสินค้าต่ำกว่าจุดสั่งซื้อซ้ำ (Below ROP เฉลี่ยรวม 18.43%) ไต่ระดับจาก ~7% ต้นปี 2024 ไปแตะ ~25% ปลายปี 2025 โดยคลัง WH-1 (21.74%) และ WH-4 (19.90%) เสี่ยงสูงสุด
+                    </p>
+                    <p class="text-xs text-teal-800 pt-3 mt-4 border-t border-slate-200 leading-relaxed">
+                        <strong>แนวทางปรับปรุง:</strong> ปรับเพิ่ม Safety Stock และจุดสั่งซื้อซ้ำ (ROP) ล่วงหน้าตั้งแต่ปลาย Q3 โดยเฉพาะสินค้ากลุ่ม B และ C ในคลัง WH-1 และ WH-4
+                    </p>
+                </div>
+            </article>
+
+            <!-- Finding 3 (Q4 Profitability) -->
+            <article class="surface-card grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-slate-900 mb-3">Q4: หมวด Fasteners กำไรขั้นต้นสูงสุด แต่ขาดทุนสุทธิเพราะค่าขนส่ง</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        เมื่อคำนวณ Net Margin หลังหักค่าขนส่งขาออก พบว่าหมวด <strong>Fasteners</strong> แม้มี Gross Margin สูงสุดถึง <strong>46.35%</strong> แต่มีภาระค่าขนส่ง $5.46M (คิดเป็น <strong>119.26% ของยอดขาย</strong>) ส่งผลให้ <strong>Net Margin ติดลบ -72.92%</strong> หรือขาดทุนสุทธิ -$3.34M <em>(หมายเหตุ: สัดส่วนค่าขนส่งที่สูงเกินยอดขายเป็นแพตเทิร์นเฉพาะที่ผู้สร้างชุดข้อมูลจำลองกำหนดไว้)</em>
+                    </p>
+                    <p class="text-xs text-teal-800 pt-3 mt-4 border-t border-slate-200 leading-relaxed">
+                        <strong>แนวทางปรับปรุง:</strong> หลีกเลี่ยงการส่งสินค้าที่มีน้ำหนักมากแต่ราคาต่อหน่วยต่ำอย่าง Fasteners ทางอากาศ และกำหนดขั้นต่ำการสั่งซื้อเพื่อกระจายต้นทุนค่าขนส่ง
+                    </p>
+                </div>
+                <figure class="text-center">
+                    <img src="./assets/03_profitability_margin_gap.png" alt="กราฟ Q4 เปรียบเทียบ Gross Margin กับ Net Margin รายหมวดสินค้า" class="rounded-xl w-full object-contain max-h-72 mx-auto">
+                    <figcaption class="text-xs text-slate-500 mt-2">กราฟที่ 3: ช่องว่างระหว่าง Gross Margin % และ Net Margin % หลังหักค่าขนส่งรายหมวดสินค้า</figcaption>
+                </figure>
+            </article>
+
+            <!-- Finding 4 (Q5 Logistics & ESG) -->
+            <article class="surface-card grid md:grid-cols-2 gap-8 items-center">
+                <figure class="order-2 md:order-1 text-center">
+                    <img src="./assets/04_logistics_cost_vs_co2.png" alt="กราฟ Q5 เปรียบเทียบต้นทุนค่าขนส่งและการปล่อยคาร์บอนตามโหมดขนส่ง" class="rounded-xl w-full object-contain max-h-72 mx-auto">
+                    <figcaption class="text-xs text-slate-500 mt-2">กราฟที่ 4: สัดส่วนต้นทุนค่าขนส่งและปริมาณ CO₂ Proxy แยกตามโหมดขนส่งและการจำลองย้ายโหมด</figcaption>
+                </figure>
+                <div class="order-1 md:order-2">
+                    <h3 class="text-slate-900 mb-3">Q5: ขนส่งทางอากาศกินงบ 76.24% — จำลองย้ายไปทางราง 50% ประหยัด ~$7.26M</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        จากทั้งหมด 4,500 เที่ยว การขนส่งทาง <strong>Air (CARR-3)</strong> มีสัดส่วนเพียง 25.0% (1,125 เที่ยว) แต่ใช้งบค่าขนส่งถึง <strong>76.24% ($16.07M จาก $21.08M)</strong> และปล่อย CO₂ <strong>79.34% (675.00 จาก 850.72 ตัน/1,000 กม.)</strong> ทั้งที่ในข้อมูลจำลองชุดนี้ใช้เวลาส่งเฉลี่ย 5.07 วัน ช้ากว่า Rail (4.90 วัน, $0.3/กก.) เมื่อจำลอง <strong>What-If ย้ายเที่ยวส่งจาก Air ไป Rail 50% (562 เที่ยว)</strong> คาดว่าจะประหยัดงบได้ราว <strong>$7.26M</strong> และลด CO₂ ได้ <strong>320.62 ตัน/1,000 กม.</strong>
+                    </p>
+                    <p class="text-xs text-slate-600 pt-3 mt-4 border-t border-slate-200 leading-relaxed">
+                        <strong>ผลทดสอบเพิ่มเติม (Q3 Production):</strong> ภาพรวมอัตราของเสียอยู่ที่ <strong>2.13%</strong>, เวลาเครื่องหยุดเฉลี่ย (Avg Downtime) <strong>89.6 นาที</strong> และผลิตภาพ <strong>11.85 หน่วย/ชั่วโมงแรงงาน</strong> โดยกะกลางวันกับกะกลางคืนมีของเสียไม่แตกต่างกันทางสถิติ (<strong>p = 0.432</strong>) และโรงงาน High Automation (WH-1, WH-4: ของเสีย 2.10%, Downtime 89.3–89.5 นาที) แทบไม่ต่างจาก Low Automation (WH-3: ของเสีย 2.11%, Downtime 90.0 นาที) และ Medium Automation (WH-2: ของเสีย 2.20%, Downtime 89.6 นาที)
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Limitations & Data Governance -->
+        <section class="bg-amber-50/70 border border-amber-200 p-6 sm:p-8 rounded-3xl space-y-4" style="background-color:#fffbeb;padding:1.75rem;">
+            <h2 class="text-slate-900 flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-info text-amber-700" aria-hidden="true"></i> ข้อจำกัดของแบบจำลองและหมายเหตุความโปร่งใสของข้อมูล
+            </h2>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+                <li><strong>ชุดข้อมูลจำลองเพื่อการศึกษา:</strong> ข้อมูลทั้งหมดมาจาก <em>Meridian Supply Chain Dataset (MIT License)</em> รูปแบบผิดปกติบางประการ เช่น ค่าขนส่งหมวด Fasteners ที่สูงเกินยอดขาย หรือระยะเวลาขนส่งทางอากาศที่ช้ากว่าทางราง เป็นแพตเทิร์นที่ฝังอยู่ในข้อมูลจำลอง ไม่สามารถนำไปอ้างอิงเป็นค่ามาตรฐานของอุตสาหกรรมจริงโดยตรง</li>
+                <li><strong>สมมติฐานของ What-If Simulator:</strong> การคำนวณผลประหยัดตั้งอยู่บนสมมติฐานว่าต้นทุนเฉลี่ยต่อเที่ยวของ Rail คงที่เมื่อรับปริมาณงานเพิ่ม และยังไม่ได้รวมข้อจำกัดด้านความจุตู้ขนส่ง (Capacity) หรือเงื่อนไข SLA รายลูกค้า</li>
+                <li><strong>การประมาณค่า COGS และ CO₂ Proxy:</strong> คำนวณ COGS จาก <code class="font-mono text-xs px-1 font-semibold">standard_cost</code> เนื่องจากชุดข้อมูลไม่มี Lot Tracking สำหรับทำ FIFO และใช้ระยะทางอ้างอิงคงที่ 1,000 กม./เที่ยว ในการเปรียบเทียบสัดส่วนคาร์บอนระหว่างโหมดขนส่ง</li>
+            </ul>
+        </section>
+
+        <!-- Downloads & Project Files -->
+        <section id="resources" class="space-y-6">
+            <h2 class="text-slate-900 flex items-center gap-2.5">
+                <i class="fa-solid fa-folder-open text-teal-600" aria-hidden="true"></i> ไฟล์โปรเจกต์และซอร์สโค้ดทั้งหมด
+            </h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="./supply_chain_analytics.pbix" class="surface-card hover:border-amber-500 transition flex items-center gap-3" style="padding:1rem 1.25rem;">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-800">Power BI Dashboard (.pbix)</div>
+                        <div class="text-[11px] text-slate-500">4 หน้า + DAX Measures & What-If (1.08 MB)</div>
+                    </div>
+                </a>
+                <a href="./sql/01_star_schema.sql" class="surface-card hover:border-teal-500 transition flex items-center gap-3" style="padding:1rem 1.25rem;">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-800">01_star_schema.sql</div>
+                        <div class="text-[11px] text-slate-500">สคริปต์ DuckDB SQL สร้าง 10 ตาราง Star Schema</div>
+                    </div>
+                </a>
+                <a href="./sql/02_kpi_queries.sql" class="surface-card hover:border-teal-500 transition flex items-center gap-3" style="padding:1rem 1.25rem;">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-800">02_kpi_queries.sql</div>
+                        <div class="text-[11px] text-slate-500">SQL Queries วิเคราะห์ KPI ตอบโจทย์ Q1–Q5</div>
+                    </div>
+                </a>
+                <a href="./notebooks/01_etl_star_schema.ipynb" class="surface-card hover:border-blue-500 transition flex items-center gap-3" style="padding:1rem 1.25rem;">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0"><i class="fa-brands fa-python" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-800">01_etl_star_schema.ipynb</div>
+                        <div class="text-[11px] text-slate-500">Notebook รัน ETL แปลงตารางสู่ data/processed/</div>
+                    </div>
+                </a>
+                <a href="./notebooks/02_eda_insights.ipynb" class="surface-card hover:border-blue-500 transition flex items-center gap-3" style="padding:1rem 1.25rem;">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-800">02_eda_insights.ipynb</div>
+                        <div class="text-[11px] text-slate-500">EDA, Hypothesis Testing (SciPy) & What-If</div>
+                    </div>
+                </a>
+                <a href="./docs/kpi_dictionary.md" class="surface-card hover:border-slate-500 transition flex items-center gap-3" style="padding:1rem 1.25rem;">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-book" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="text-xs font-semibold text-slate-800">kpi_dictionary.md</div>
+                        <div class="text-[11px] text-slate-500">เอกสารนิยามสูตรคำนวณ KPI มาตรฐาน</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-300 py-10 px-4 text-center text-xs" style="background-color:#0f172a;color:#cbd5e1;padding:2.5rem 1rem;">
+        <div class="max-w-5xl mx-auto space-y-2">
+            <p class="text-slate-100 font-medium" style="color:#f1f5f9;">End-to-End Supply Chain & Manufacturing Analytics (Meridian Simulated Dataset • MIT License)</p>
+            <p>พัฒนาโดย Kittinon Chumboon • Data Analytics & BI Portfolio Showcase</p>
+            <div class="pt-4 flex justify-center gap-4 text-slate-300">
+                <a href="../../" class="hover:text-teal-400 transition" style="color:#cbd5e1;">หน้าหลัก Portfolio</a>
+                <span>•</span>
+                <a href="https://github.com/kittinon12548-maker/kittinon12548.github.io/tree/main/projects/03-supply-chain-analytics" target="_blank" rel="noopener noreferrer" class="hover:text-teal-400 transition" style="color:#cbd5e1;">ดูซอร์สโค้ดบน GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Dashboard Page Switcher Script -->
+    <script>
+        (function () {
+            const pages = [
+                {
+                    src: './assets/dashboard_01_executive.png',
+                    alt: 'Power BI หน้า 1: Executive Overview',
+                    caption: 'หน้า 1 — Executive Overview: รายได้รวม $327.23M กำไรสุทธิหลังหักค่าขนส่ง $116.87M (Net Margin 35.72%) และอัตรา OTIF รวม 41.12%'
+                },
+                {
+                    src: './assets/dashboard_02_procurement_inventory.png',
+                    alt: 'Power BI หน้า 2: Procurement & Inventory',
+                    caption: 'หน้า 2 — Procurement & Inventory: เปรียบเทียบผลงานซัพพลายเออร์ตาม Tier และความเสี่ยงสต็อกขาดช่วงไตรมาส 4'
+                },
+                {
+                    src: './assets/dashboard_03_production_profitability.png',
+                    alt: 'Power BI หน้า 3: Production & Profitability',
+                    caption: 'หน้า 3 — Production & Profitability: ประสิทธิภาพการผลิตแยกตามกะ/โรงงาน และกำไรขั้นต้นเทียบกำไรสุทธิรายหมวดสินค้า'
+                },
+                {
+                    src: './assets/dashboard_04_logistics_esg.png',
+                    alt: 'Power BI หน้า 4: Logistics & ESG Simulator',
+                    caption: 'หน้า 4 — Logistics & ESG Simulator: วิเคราะห์ต้นทุนขนส่ง/คาร์บอนรายโหมด พร้อมสไลเดอร์ What-If ย้ายเที่ยวส่ง Air → Rail'
+                }
+            ];
+
+            const imgEl = document.getElementById('active-dash-img');
+            const capEl = document.getElementById('active-dash-caption');
+            const tabs = document.querySelectorAll('.dash-tab');
+            const thumbs = document.querySelectorAll('.dash-thumb');
+
+            function selectPage(idx) {
+                const page = pages[idx];
+                if (!page) return;
+                imgEl.src = page.src;
+                imgEl.alt = page.alt;
+                capEl.textContent = page.caption;
+
+                tabs.forEach((btn, i) => {
+                    const active = i === idx;
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    btn.className = active
+                        ? 'dash-tab bg-teal-400 text-slate-950 font-semibold px-3.5 py-2 rounded-lg text-xs transition'
+                        : 'dash-tab bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium px-3.5 py-2 rounded-lg text-xs transition';
+                    btn.style.backgroundColor = active ? '#2dd4bf' : '#1e293b';
+                    btn.style.color = active ? '#0f172a' : '#f1f5f9';
+                });
+
+                thumbs.forEach((thumb, i) => {
+                    const active = i === idx;
+                    thumb.className = active
+                        ? 'dash-thumb text-left p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 ring-2 ring-teal-400 transition group'
+                        : 'dash-thumb text-left p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition group';
+                });
+            }
+
+            tabs.forEach((btn) => {
+                btn.addEventListener('click', () => selectPage(Number(btn.dataset.tab)));
+            });
+            thumbs.forEach((thumb) => {
+                thumb.addEventListener('click', () => selectPage(Number(thumb.dataset.thumb)));
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# DuckDB temporary files
+*.duckdb
+*.duckdb.wal
+
+# OS, Editor & Env files
+.DS_Store
+Thumbs.db
+.vscode/
+.env

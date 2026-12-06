@@ -13,11 +13,11 @@
 ---
 
 ## 👨‍💻 About Me (แนะนำตัว)
-สวัสดีครับ! ยินดีต้อนรับสู่คลังรวบรวมผลงานและโปรเจกต์ของผม พื้นที่นี้จัดทำขึ้นเพื่อนำเสนอผลงานจริงด้าน **Data Analytics, Data & AI (Machine Learning / Computer Vision)** และการพัฒนาแดชบอร์ดสรุปข้อมูลเชิงลึก (Business Intelligence) ควบคู่กับทักษะเสริมด้าน Web Development & API สำหรับประกอบการพิจารณาสมัครฝึกงานตำแหน่ง **Data Analyst** และ **Data & AI** ครับ
+สวัสดีครับ! ยินดีต้อนรับสู่คลังรวบรวมผลงานและโปรเจกต์ของผม พื้นที่นี้จัดทำขึ้นเพื่อนำเสนอผลงานและโปรเจกต์ด้าน **Data Analytics, Data & AI (Machine Learning / Computer Vision)** และการพัฒนาแดชบอร์ดสรุปข้อมูลเชิงลึก (Business Intelligence) ควบคู่กับทักษะเสริมด้าน Web Development & API สำหรับประกอบการพิจารณาสมัครฝึกงานตำแหน่ง **Data Analyst** และ **Data & AI** ครับ
 
-* 🔭 กำลังมุ่งเน้น: **Exploratory Data Analysis (EDA), Business Intelligence (Power BI), และ Image Classification Prototype (Computer Vision)**
+* 🔭 กำลังมุ่งเน้น: **SQL, Star Schema Data Modeling, Supply Chain Analytics, Exploratory Data Analysis (EDA), Business Intelligence (Power BI), และ Image Classification Prototype (Computer Vision)**
 * 💡 ความสนใจ: **Data Analytics, Machine Learning, Computer Vision, และ Data Visualization** (มี Web/API เป็นทักษะเสริมสำหรับต่อยอดระบบ)
-* ⚡ จุดเด่น: ผสานการสกัดและวิเคราะห์ข้อมูลจริง (Data Cleaning, Outlier Detection, Gini Index) เข้ากับความเข้าใจด้านการสร้างต้นแบบ AI Image Classification และการต่อยอดสู่แอปพลิเคชัน
+* ⚡ จุดเด่น: ผสานการวิเคราะห์ข้อมูลเปิดภาครัฐ (โปรเจกต์ 02) กับการสร้างระบบวิเคราะห์ข้อมูลแบบ End-to-End (โปรเจกต์ 03) ควบคู่กับความเข้าใจด้านการสร้างต้นแบบ AI Image Classification และการต่อยอดสู่แอปพลิเคชัน
 
 ---
 
@@ -27,6 +27,7 @@
 | :--- | :--- | :--- | :---: |
 | **📊 การวิเคราะห์ความเหลื่อมล้ำของรายได้ระดับภูมิภาคในประเทศไทย (มศว)** | **Data Analytics / BI & EDA** | Python, Pandas, Power BI, Gini Index, EDA | [👉 ดู Case Study](./projects/02-dashboard-regional-income/) |
 | **🐱 PetGuard AI — Image Classification Prototype** | **Data & AI / Computer Vision (B2B Concept)** | Python, Image Classification, Roboflow | [👉 ดู Case Study](./projects/01-petguard-ai/) |
+| **📦 การวิเคราะห์ห่วงโซ่อุปทานและกระบวนการผลิต (End-to-End Supply Chain Analytics)** | **Data Analytics / BI & Data Modeling** | SQL (DuckDB), Python, SciPy, Power BI (DAX), Star Schema | [👉 ดู Case Study](./projects/03-supply-chain-analytics/) |
 
 ---
 
@@ -67,12 +68,31 @@
 
 ---
 
+### 3. 📦 [การวิเคราะห์ห่วงโซ่อุปทานและกระบวนการผลิตแบบ End-to-End (Supply Chain Analytics)](./projects/03-supply-chain-analytics/)
+> **การวิเคราะห์ข้อมูลห่วงโซ่อุปทานและกระบวนการผลิตแบบ End-to-End จากข้อมูลจำลอง (Meridian Supply Chain Dataset, MIT License) ตั้งแต่การออกแบบ Star Schema ด้วย SQL, การทดสอบสมมติฐานทางสถิติ ไปจนถึง Power BI Dashboard พร้อม What-If Simulator**
+
+* **บทบาท:** ผู้พัฒนาโปรเจกต์วิเคราะห์ข้อมูลแบบ End-to-End
+* **ขอบเขตและสิ่งที่พัฒนา:**
+  * ออกแบบ Star Schema (4 Fact + 6 Dimension) จากตารางดิบ 11 ตาราง (~45,000 แถว) ด้วย SQL (DuckDB)
+  * ทดสอบสมมติฐานทางสถิติ 5 หัวข้อ เช่น Q4 สต็อกขาดเพิ่มจาก 4.20% เป็น 7.16% (p < 0.0001)
+  * สร้าง Power BI Dashboard 4 หน้าพร้อม What-If Simulator ย้ายขนส่ง Air → Rail
+* **หมายเหตุ:** ใช้ข้อมูลจำลอง (Meridian Supply Chain Dataset, MIT License) ตัวเลขเป็นผลของการจำลอง ไม่ใช่ข้อมูลโรงงานจริง
+* **Stack:** `SQL (DuckDB)`, `Python`, `Pandas`, `SciPy`, `Matplotlib`, `Power BI (DAX)`, `Star Schema`
+* 📖 **อ่าน Case Study เต็มรูปแบบ:** [คลิกที่นี่เพื่อดูรายละเอียด](./projects/03-supply-chain-analytics/)
+* 🌐 **Landing Page & Web Showcase:** [เปิดไฟล์ HTML พรีวิว](./projects/03-supply-chain-analytics/index.html)
+* 📊 **ไฟล์ Dashboard:** [ดาวน์โหลด Power BI (.pbix)](./projects/03-supply-chain-analytics/supply_chain_analytics.pbix)
+
+---
+
 ## 🛠️ Technical Skills (ทักษะทางเทคนิค)
 
 ### 💻 Languages & Frameworks
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL">
+  <img src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black" alt="DuckDB">
   <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white" alt="SciPy">
   <img src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI">
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
   <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
@@ -91,7 +111,7 @@
 </p>
 
 ### 🧠 Core Competencies
-* **Data Analytics & BI:** Exploratory Data Analysis (EDA), Data Preprocessing, Outlier Detection (Z-score & IQR Rule), Feature Engineering, Gini Index Calculation, Interactive Dashboard Design (Power BI)
+* **Data Analytics & BI:** SQL, Star Schema Data Modeling, DAX, Statistical Hypothesis Testing, Exploratory Data Analysis (EDA), Data Preprocessing, Outlier Detection (Z-score & IQR Rule), Feature Engineering, Gini Index Calculation, Interactive Dashboard Design (Power BI)
 * **AI & Machine Learning:** Image Classification Prototype, Dataset Preprocessing & Resizing, Model Evaluation (Confusion Matrix & Test Set Accuracy)
 * **Supporting Web & Integration:** RESTful API Design Concepts, Basic Backend Integration (PHP/Laravel), Responsive UI Development
 
@@ -111,10 +131,21 @@
     │   ├── assets/                            # แผนภาพขั้นตอนและกราฟแสดงผล
     │   └── data/                              # ชุดข้อมูลที่ผ่านการประมวลผล (Cleaned Data)
     │
-    └── 01-petguard-ai/                        # โปรเจกต์ที่ 2: ต้นแบบระบบ AI จำแนกภาพอุจจาระแมว
-        ├── README.md                          # สรุปเชิงลึก (Case Study & Architecture Concept)
-        ├── index.html                         # หน้า Landing Page & UI Demo พรีวิว
-        └── assets/                            # โลโก้ และสคริปต์
+    ├── 01-petguard-ai/                        # โปรเจกต์ที่ 2: ต้นแบบระบบ AI จำแนกภาพอุจจาระแมว
+    │   ├── README.md                          # สรุปเชิงลึก (Case Study & Architecture Concept)
+    │   ├── index.html                         # หน้า Landing Page & UI Demo พรีวิว
+    │   └── assets/                            # โลโก้ และสคริปต์
+    │
+    └── 03-supply-chain-analytics/             # โปรเจกต์ที่ 3: การวิเคราะห์ห่วงโซ่อุปทานและกระบวนการผลิต (ข้อมูลจำลอง)
+        ├── README.md                          # สรุปเชิงลึก (Case Study, Hypothesis Testing & Dashboard)
+        ├── index.html                         # หน้า Web Showcase สำหรับ GitHub Pages
+        ├── supply_chain_analytics.pbix        # ไฟล์ Power BI Dashboard 4 หน้าพร้อม What-If Simulator
+        ├── requirements.txt                   # รายการไลบรารี Python
+        ├── docs/                              # เอกสารนิยามสูตร KPI (kpi_dictionary.md)
+        ├── sql/                               # สคริปต์ DuckDB SQL (Star Schema & KPI Queries)
+        ├── notebooks/                         # โน้ตบุ๊ก ETL, EDA และทดสอบสมมติฐานทางสถิติ
+        ├── data/                              # ชุดข้อมูลดิบ (raw/) และ Star Schema 10 ไฟล์ (processed/)
+        └── assets/                            # กราฟ EDA, แผนภาพ Star Schema และภาพ Dashboard
 ```
 
 ---
