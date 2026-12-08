@@ -109,7 +109,7 @@
 ## 📂 โครงสร้างไฟล์ในโฟลเดอร์นี้ (Files in this Project)
 
 ```text
-02-งานวิจัย มศว/
+01-dashboard-regional-income/
 ├── README.md                              # รายละเอียดงานวิจัยและสรุปผลเชิงลึก (Case Study)
 ├── index.html                             # หน้าเว็บพรีวิว Interactive Showcase สำหรับ GitHub Pages
 ├── 033-บทความสมบูรณ์-Edited.pdf           # 📄 บทความวิจัยฉบับสมบูรณ์ (Final Accepted Paper PDF)

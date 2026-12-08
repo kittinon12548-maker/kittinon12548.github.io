@@ -17,7 +17,7 @@
 
 * 🔭 กำลังมุ่งเน้น: **SQL, Star Schema Data Modeling, Supply Chain Analytics, Exploratory Data Analysis (EDA), Business Intelligence (Power BI), และ Image Classification Prototype (Computer Vision)**
 * 💡 ความสนใจ: **Data Analytics, Machine Learning, Computer Vision, และ Data Visualization** (มี Web/API เป็นทักษะเสริมสำหรับต่อยอดระบบ)
-* ⚡ จุดเด่น: ผสานการวิเคราะห์ข้อมูลเปิดภาครัฐ (โปรเจกต์ 02) กับการสร้างระบบวิเคราะห์ข้อมูลแบบ End-to-End (โปรเจกต์ 03) ควบคู่กับความเข้าใจด้านการสร้างต้นแบบ AI Image Classification และการต่อยอดสู่แอปพลิเคชัน
+* ⚡ จุดเด่น: ผสานการวิเคราะห์ข้อมูลเปิดภาครัฐ (โปรเจกต์ 01) กับการสร้างระบบวิเคราะห์ข้อมูลแบบ End-to-End (โปรเจกต์ 03) ควบคู่กับความเข้าใจด้านการสร้างต้นแบบ AI Image Classification และการต่อยอดสู่แอปพลิเคชัน
 
 ---
 
@@ -25,13 +25,13 @@
 
 | โปรเจกต์ | หมวดหมู่ | เทคโนโลยีหลัก | ลิงก์รายละเอียด |
 | :--- | :--- | :--- | :---: |
-| **📊 การวิเคราะห์ความเหลื่อมล้ำของรายได้ระดับภูมิภาคในประเทศไทย (มศว)** | **Data Analytics / BI & EDA** | Python, Pandas, Power BI, Gini Index, EDA | [👉 ดู Case Study](./projects/02-dashboard-regional-income/) |
-| **🐱 PetGuard AI — Image Classification Prototype** | **Data & AI / Computer Vision (B2B Concept)** | Python, Image Classification, Roboflow | [👉 ดู Case Study](./projects/01-petguard-ai/) |
+| **📊 การวิเคราะห์ความเหลื่อมล้ำของรายได้ระดับภูมิภาคในประเทศไทย (มศว)** | **Data Analytics / BI & EDA** | Python, Pandas, Power BI, Gini Index, EDA | [👉 ดู Case Study](./projects/01-dashboard-regional-income/) |
+| **🐱 PetGuard AI — Image Classification Prototype** | **Data & AI / Computer Vision (B2B Concept)** | Python, Image Classification, Roboflow | [👉 ดู Case Study](./projects/02-petguard-ai/) |
 | **📦 การวิเคราะห์ห่วงโซ่อุปทานและกระบวนการผลิต (End-to-End Supply Chain Analytics)** | **Data Analytics / BI & Data Modeling** | SQL (DuckDB), Python, SciPy, Power BI (DAX), Star Schema | [👉 ดู Case Study](./projects/03-supply-chain-analytics/) |
 
 ---
 
-### 1. 📊 [การวิเคราะห์ข้อมูลเชิงหลายมิติของรูปแบบและความเหลื่อมล้ำของรายได้ระดับภูมิภาคในประเทศไทย](./projects/02-dashboard-regional-income/)
+### 1. 📊 [การวิเคราะห์ข้อมูลเชิงหลายมิติของรูปแบบและความเหลื่อมล้ำของรายได้ระดับภูมิภาคในประเทศไทย](./projects/01-dashboard-regional-income/)
 > **การศึกษาความเหลื่อมล้ำทางรายได้ระดับภูมิภาค (พ.ศ. 2554–2566) ด้วยกระบวนการ EDA, การตรวจจับ Outlier, การคำนวณ Gini Index และพัฒนา Interactive Power BI Dashboard**
 
 * **บทบาท:** Lead Data Researcher & Analytics Developer (ร่วมกับ อ.ดร.สุดา เธียรมนตรี)
@@ -41,13 +41,13 @@
   * สกัดคุณลักษณะเชิงเวลา (Feature Engineering) คำนวณอัตราการเติบโต (Growth Rate) และดัชนีความเหลื่อมล้ำจีนี (Gini Index: 0.58–0.75)
   * ออกแบบ Interactive Dashboard บน Power BI รองรับการสืบค้นและเปรียบเทียบมิติเชิงพื้นที่เพื่อสนับสนุนการตัดสินใจเชิงนโยบาย
 * **Stack:** `Python`, `Pandas`, `NumPy`, `Matplotlib`, `Microsoft Power BI`, `Jupyter Notebook`
-* 📖 **อ่าน Case Study เต็มรูปแบบ:** [คลิกที่นี่เพื่อดูรายละเอียด](./projects/02-dashboard-regional-income/)
-* 🌐 **Landing Page & Web Showcase:** [เปิดไฟล์ HTML พรีวิว](./projects/02-dashboard-regional-income/index.html)
-* 📄 **เอกสารงานวิจัยฉบับเต็ม:** [ดาวน์โหลดบทความ PDF](./projects/02-dashboard-regional-income/033-บทความสมบูรณ์-Edited.pdf)
+* 📖 **อ่าน Case Study เต็มรูปแบบ:** [คลิกที่นี่เพื่อดูรายละเอียด](./projects/01-dashboard-regional-income/)
+* 🌐 **Landing Page & Web Showcase:** [เปิดไฟล์ HTML พรีวิว](./projects/01-dashboard-regional-income/index.html)
+* 📄 **เอกสารงานวิจัยฉบับเต็ม:** [ดาวน์โหลดบทความ PDF](./projects/01-dashboard-regional-income/033-บทความสมบูรณ์-Edited.pdf)
 
 ---
 
-### 2. 🐱 [PetGuard AI — ต้นแบบระบบ AI จำแนกภาพอุจจาระแมวเพื่อการเฝ้าระวังสุขภาพ (B2B Concept)](./projects/01-petguard-ai/)
+### 2. 🐱 [PetGuard AI — ต้นแบบระบบ AI จำแนกภาพอุจจาระแมวเพื่อการเฝ้าระวังสุขภาพ (B2B Concept)](./projects/02-petguard-ai/)
 > **ต้นแบบระบบจำแนกภาพ AI (Image Classification Prototype) สำหรับคัดกรองลักษณะอุจจาระแมวเบื้องต้น ออกแบบแนวคิดเพื่อให้บริการในรูปแบบ B2B AI / API แก่ผู้ผลิตอุปกรณ์สัตว์เลี้ยง (ไม่ใช่ผู้ผลิตหรือจำหน่ายกระบะทรายโดยตรง)**
 
 * **บทบาท:** ผู้พัฒนาต้นแบบระบบจำแนกภาพ AI (AI Prototype Developer)
@@ -63,8 +63,8 @@
   * ทดสอบและเปรียบเทียบสถาปัตยกรรมโมเดลเชิงลึกเพิ่มเติม เพื่อเพิ่มขีดความสามารถในการแยกแยะสิ่งรบกวน (เช่น ทรายแมว)
 * **Stack ปัจจุบัน:** `Python`, `Image Classification`, `Roboflow`, `HTML/Tailwind CSS (UI Showcase)`  
   *(วางแผนเชื่อมต่อกับ `Laravel` ในอนาคต)*
-* 📖 **อ่าน Case Study เต็มรูปแบบ:** [คลิกที่นี่เพื่อดูรายละเอียด](./projects/01-petguard-ai/)
-* 🌐 **Landing Page & UI Showcase พรีวิว:** [เปิดไฟล์ HTML พรีวิว](./projects/01-petguard-ai/index.html)
+* 📖 **อ่าน Case Study เต็มรูปแบบ:** [คลิกที่นี่เพื่อดูรายละเอียด](./projects/02-petguard-ai/)
+* 🌐 **Landing Page & UI Showcase พรีวิว:** [เปิดไฟล์ HTML พรีวิว](./projects/02-petguard-ai/index.html)
 
 ---
 
@@ -120,32 +120,33 @@
 ## 📁 Repository Structure (โครงสร้างโฟลเดอร์)
 
 ```text
-├── README.md                                  # หน้าหลัก Portfolio สำหรับการสมัครงาน/ฝึกงาน
-└── projects/                                  # รวมผลงานโปรเจกต์
-    ├── 02-dashboard-regional-income/          # โปรเจกต์ที่ 1: การวิเคราะห์ความเหลื่อมล้ำของรายได้ (มศว)
-    │   ├── README.md                          # สรุปงานวิจัยเชิงลึก (Case Study & Statistics)
-    │   ├── index.html                         # หน้า Web Showcase สำหรับ GitHub Pages
-    │   ├── 033-บทความสมบูรณ์-Edited.pdf         # บทความวิจัยฉบับสมบูรณ์ (Final Paper)
-    │   ├── รายได้ครัวเรือน_code.ipynb          # โค้ด Data Cleaning, EDA & Gini Calculation
+├── README.md                               # หน้าหลัก Portfolio สำหรับการสมัครงาน/ฝึกงาน
+├── .gitignore                              # ไฟล์กำหนดรายการยกเว้นสำหรับ Git
+└── projects/                               # รวมผลงานโปรเจกต์
+    ├── 01-dashboard-regional-income/       # โปรเจกต์ที่ 1: การวิเคราะห์ความเหลื่อมล้ำของรายได้ (มศว)
+    │   ├── README.md                       # สรุปงานวิจัยเชิงลึก (Case Study & Statistics)
+    │   ├── index.html                      # หน้า Web Showcase สำหรับ GitHub Pages
+    │   ├── 033-บทความสมบูรณ์-Edited.pdf      # บทความวิจัยฉบับสมบูรณ์ (Final Paper)
+    │   ├── รายได้ครัวเรือน_code.ipynb         # โค้ด Data Cleaning, EDA & Gini Calculation
     │   ├── รายได้ครัวเรือน.pbix               # ต้นฉบับ Power BI Dashboard
-    │   ├── assets/                            # แผนภาพขั้นตอนและกราฟแสดงผล
-    │   └── data/                              # ชุดข้อมูลที่ผ่านการประมวลผล (Cleaned Data)
+    │   ├── assets/                         # แผนภาพขั้นตอนและกราฟแสดงผล
+    │   └── data/                           # ชุดข้อมูลที่ผ่านการประมวลผล (Cleaned Data)
     │
-    ├── 01-petguard-ai/                        # โปรเจกต์ที่ 2: ต้นแบบระบบ AI จำแนกภาพอุจจาระแมว
-    │   ├── README.md                          # สรุปเชิงลึก (Case Study & Architecture Concept)
-    │   ├── index.html                         # หน้า Landing Page & UI Demo พรีวิว
-    │   └── assets/                            # โลโก้ และสคริปต์
+    ├── 02-petguard-ai/                     # โปรเจกต์ที่ 2: ต้นแบบระบบ AI จำแนกภาพอุจจาระแมว
+    │   ├── README.md                       # สรุปเชิงลึก (Case Study & Architecture Concept)
+    │   ├── index.html                      # หน้า Landing Page & UI Demo พรีวิว
+    │   └── assets/                         # โลโก้ และสคริปต์
     │
-    └── 03-supply-chain-analytics/             # โปรเจกต์ที่ 3: การวิเคราะห์ห่วงโซ่อุปทานและกระบวนการผลิต (ข้อมูลจำลอง)
-        ├── README.md                          # สรุปเชิงลึก (Case Study, Hypothesis Testing & Dashboard)
-        ├── index.html                         # หน้า Web Showcase สำหรับ GitHub Pages
-        ├── supply_chain_analytics.pbix        # ไฟล์ Power BI Dashboard 4 หน้าพร้อม What-If Simulator
-        ├── requirements.txt                   # รายการไลบรารี Python
-        ├── docs/                              # เอกสารนิยามสูตร KPI (kpi_dictionary.md)
-        ├── sql/                               # สคริปต์ DuckDB SQL (Star Schema & KPI Queries)
-        ├── notebooks/                         # โน้ตบุ๊ก ETL, EDA และทดสอบสมมติฐานทางสถิติ
-        ├── data/                              # ชุดข้อมูลดิบ (raw/) และ Star Schema 10 ไฟล์ (processed/)
-        └── assets/                            # กราฟ EDA, แผนภาพ Star Schema และภาพ Dashboard
+    └── 03-supply-chain-analytics/          # โปรเจกต์ที่ 3: วิเคราะห์ห่วงโซ่อุปทาน End-to-End (ข้อมูลจำลอง)
+        ├── README.md                       # สรุปเชิงลึก (Case Study, Hypothesis Testing & Dashboard)
+        ├── index.html                      # หน้า Web Showcase สำหรับ GitHub Pages
+        ├── supply_chain_analytics.pbix     # Power BI Dashboard 4 หน้าพร้อม What-If Simulator
+        ├── requirements.txt                # รายการไลบรารี Python
+        ├── docs/                           # เอกสารนิยามสูตร KPI (kpi_dictionary.md)
+        ├── sql/                            # สคริปต์ DuckDB SQL (Star Schema & KPI Queries)
+        ├── notebooks/                      # โน้ตบุ๊ก ETL, EDA และทดสอบสมมติฐานทางสถิติ
+        ├── data/                           # ชุดข้อมูลดิบ (raw/) และ Star Schema 10 ไฟล์ (processed/)
+        └── assets/                         # กราฟ EDA, แผนภาพ Star Schema และภาพ Dashboard
 ```
 
 ---
